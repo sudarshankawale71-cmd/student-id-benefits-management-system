@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Student Benefits & Perks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand"><span>🪪</span> UniBenefits Portal</div>
+    <div class="nav-links">
+      <a href="student-dashboard.html">My ID & Perks</a>
+      <a href="benefits.html" class="active">Browse Perks</a>
+      <a href="index.html" onclick="logout(event)" style="color: var(--danger);">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div style="margin-bottom: 2rem;">
+      <h1 style="font-size: 1.8rem; color: var(--primary-dark); margin-bottom: 0.5rem;">University Perks & Benefits Catalog</h1>
+      <p class="text-muted">Exclusive student discounts, free passes, transit subsidies, and partner privileges.</p>
+    </div>
+
+    <!-- Search & Category Filters -->
+    <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+      <div class="category-pills" style="margin-bottom: 0;">
+        <button class="cat-pill active" onclick="filterCategory('all', this)">All Categories</button>
+        <button class="cat-pill" onclick="filterCategory('Dining', this)">🍔 Dining</button>
+        <button class="cat-pill" onclick="filterCategory('Transit', this)">🚇 Transit</button>
+        <button class="cat-pill" onclick="filterCategory('Health & Wellness', this)">🏋️ Health & Wellness</button>
+        <button class="cat-pill" onclick="filterCategory('Technology', this)">💻 Technology</button>
+        <button class="cat-pill" onclick="filterCategory('Academics', this)">📚 Academics</button>
+        <button class="cat-pill" onclick="filterCategory('Entertainment', this)">🎭 Entertainment</button>
+      </div>
+
+      <input type="text" id="benefits-search" class="search-input" placeholder="Search title, provider, or perk..."
+        onkeyup="loadBenefits(this.value, currentCategory)">
+    </div>
+
+    <!-- Benefits Grid -->
+    <div class="benefits-grid" id="benefits-grid">
+      <!-- Populated dynamically via script.js -->
+    </div>
+  </div>
+
+  <!-- Digital Voucher Modal -->
+  <div id="voucher-modal" class="modal">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+        <div>
+          <h2 id="vm-title" style="color: var(--primary-dark); font-size: 1.35rem; margin-bottom: 0.25rem;">Benefit Voucher</h2>
+          <p class="text-sm text-muted" id="vm-provider">Provider Name</p>
+        </div>
+        <span id="vm-status" class="badge badge-green">ACTIVE</span>
+      </div>
+
+      <div class="voucher-pass">
+        <div class="text-sm text-muted" style="margin-bottom: 0.25rem;">Present this voucher code at partner checkout:</div>
+        <div class="voucher-code-box" id="vm-code">BEN-0000-STU</div>
+        <div style="margin: 0.5rem 0;">
+          <button type="button" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" onclick="copyVoucherCode()">
+            📋 Copy Code
+          </button>
+        </div>
+        <div class="qr-placeholder">
+          <div>
+            <div style="font-size: 2rem; margin-bottom: 0.25rem;">📱</div>
+            <span>[Verified QR Pass]</span>
+          </div>
+        </div>
+        <div style="font-size: 1.1rem; font-weight: 700; color: var(--primary-green); margin-top: 0.5rem;" id="vm-discount">
+          20% Off
+        </div>
+      </div>
+
+      <div class="text-sm" style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.5;">
+        <strong>Terms of Use:</strong> <span id="vm-terms">Valid with student ID card.</span>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end;">
+        <button type="button" class="btn btn-blue" onclick="closeVoucherModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Benefits Catalog • UniBenefits v2.0 • &copy; 2024 University Student Services</p>
+  </footer>
+
+</body>
+
+</html>

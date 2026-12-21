@@ -1,0 +1,69 @@
+@startuml
+title Student ID Benefits Management System - Database Design (PostgreSQL)
+
+skinparam backgroundColor #FAFAFF
+skinparam shadowing false
+skinparam roundCorner 14
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam titleFontSize 20
+skinparam titleFontStyle bold
+skinparam ArrowColor #444444
+skinparam ArrowFontSize 13
+skinparam ClassBorderColor #555555
+skinparam LegendBackgroundColor #FFFFFF
+skinparam LegendBorderColor #BBBBBB
+skinparam EntityFontStyle bold
+
+entity "BENEFIT" as benefit #DAE8FC {
+  * id : integer <<PK>>
+  --
+  * title : varchar(200)
+  * provider : varchar(150)
+  * category : varchar(60)
+  * discount_value : varchar(100)
+  * estimated_savings : numeric(10,2)
+  description : text
+  terms : varchar(255)
+  * status : varchar(20)
+  * created_at : timestamp
+}
+
+entity "USERS" as users #D5F5E3 {
+  * id : integer <<PK>>
+  --
+  * username : varchar(50) <<Unique>>
+  * full_name : varchar(100)
+  * department : varchar(100)
+  * role : varchar(20)
+  * password_hash : text
+  email : varchar(100) <<Unique>>
+  * card_status : varchar(20)
+  * card_expiry : date
+  * created_at : timestamp
+}
+
+entity "CLAIM" as claim #FDE2EF {
+  * id : integer <<PK>>
+  --
+  * voucher_code : varchar(50) <<Unique>>
+  * user_id : integer <<FK>>
+  * benefit_id : integer <<FK>>
+  * claimed_at : timestamp
+  * status : varchar(20)
+  redeemed_at : timestamp
+  notes : text
+}
+
+benefit ||--o{ claim : "claimed via"
+users ||--o{ claim : "claims"
+
+benefit -[hidden]right- users
+
+legend bottom right
+  <b>*</b> = required field
+  role = student or coordinator / admin
+  card_status = active, expired, suspended
+  claim status = active, redeemed, cancelled
+end legend
+@enduml

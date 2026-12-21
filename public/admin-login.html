@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff & Coordinator Login - Benefits System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+
+<body data-guest="true">
+
+  <header class="landing-header">
+    <div class="logo-area">
+      <span style="font-size: 1.5rem;">🪪</span> UniBenefits
+    </div>
+  </header>
+
+  <div class="login-wrapper">
+    <div class="card login-card">
+      <div style="margin-bottom: 2rem;">
+        <a href="index.html" class="text-muted text-sm" style="margin-bottom: 1rem; display: block;">&larr; Back to roles</a>
+        <h2 style="font-size: 1.75rem; font-weight: 700; color: var(--primary-dark);">Coordinator Login</h2>
+        <p class="text-muted text-sm">Staff credentials: <b>admin</b> / <b>123</b></p>
+      </div>
+
+      <form onsubmit="handleLogin(event, 'coordinator')">
+        <div class="form-group">
+          <label>Coordinator / Admin ID</label>
+          <input type="text" id="admin-id" placeholder="e.g., admin" required autofocus>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="admin-pass" placeholder="••••••••" required>
+        </div>
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-green" style="width: 100%; margin-top: 0.5rem;">Access Staff Console</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2024 University Student ID Benefits System. Restricted Administrative Access.</p>
+  </footer>
+
+</body>
+
+</html>

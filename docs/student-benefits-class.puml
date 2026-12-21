@@ -1,0 +1,76 @@
+@startuml
+title Class Diagram - Student ID Benefits Management System
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam titleFontSize 20
+skinparam titleFontStyle bold
+skinparam ClassBorderColor #555555
+skinparam ClassAttributeIconSize 11
+skinparam ArrowColor #444444
+skinparam ArrowFontSize 13
+
+class Benefit #DAE8FC {
+  - id : int
+  - title : String
+  - provider : String
+  - category : String
+  - discountValue : String
+  - estimatedSavings : double
+  - description : String
+  - terms : String
+  - status : String
+  - createdAt : Timestamp
+  --
+  + listBenefits(filter, query)
+  + addBenefit()
+  + updateBenefit()
+  + deleteBenefit()
+  + toggleStatus()
+}
+
+class User #D5F5E3 {
+  - id : int
+  - username : String
+  - fullName : String
+  - department : String
+  - role : String
+  - passwordHash : String
+  - email : String
+  - cardStatus : String
+  - cardExpiry : Date
+  - createdAt : Timestamp
+  --
+  + register()
+  + login()
+  + logout()
+  + resetPassword()
+  + renewCard()
+  + verifyStudentStatus()
+}
+
+class Claim #FDE2EF {
+  - id : int
+  - voucherCode : String
+  - userId : int
+  - benefitId : int
+  - claimedAt : Timestamp
+  - status : String
+  - redeemedAt : Timestamp
+  - notes : String
+  --
+  + claimBenefit(studentId, benefitId)
+  + verifyVoucher(voucherCode)
+  + redeemVoucher(voucherCode)
+  + cancelClaim(claimId)
+  + calculateSavings()
+}
+
+Benefit "1" -- "0..*" Claim : has claims
+User "1" -- "0..*" Claim : redeems
+
+Benefit -[hidden]right- User
+@enduml

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coordinator Dashboard - Student ID Benefits System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+
+<body data-role="coordinator" class="auth-pending">
+
+  <nav class="navbar">
+    <div class="nav-brand"><span style="color: var(--primary-green);">🏢</span> Coordinator Console</div>
+    <div class="nav-links">
+      <a href="admin-dashboard.html" class="active">Overview</a>
+      <a href="#benefits-section">Perks Catalog</a>
+      <a href="#members-section">Student Cards</a>
+      <a href="#claims-section">Redemptions</a>
+      <a href="index.html" onclick="logout(event)" style="color: var(--danger);">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div style="margin-bottom: 2rem;">
+      <h1 style="font-size: 1.8rem; color: var(--primary-dark); margin-bottom: 0.5rem;">Perks & ID Administration</h1>
+      <p class="text-muted">Manage campus discounts, verify student ID cards, process voucher redemptions, and monitor student savings.</p>
+    </div>
+
+    <!-- Quick Voucher Verification Tool -->
+    <div class="card" style="padding: 1.5rem 2rem; margin-bottom: 2rem; background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);">
+      <form onsubmit="handleQuickRedeem(event)" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 280px;">
+          <label style="font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.35rem; display: block;">
+            ⚡ Quick Voucher Verification & Redemption Counter
+          </label>
+          <input type="text" id="quick-redeem-code" placeholder="Enter Voucher Code (e.g., BEN-8419-STU)" required
+            style="background: #ffffff; text-transform: uppercase; font-family: monospace; font-weight: 600;">
+        </div>
+        <button type="submit" class="btn btn-green" style="margin-top: 1.35rem;">
+          Verify & Redeem Pass
+        </button>
+      </form>
+    </div>
+
+    <!-- Overview Stats Grid -->
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Perks in Catalog</div>
+        <div class="stat-value" id="total-benefits-count">0</div>
+      </div>
+      <div class="stat-card" onclick="document.getElementById('members-section').scrollIntoView({behavior: 'smooth'})"
+        style="cursor: pointer;" title="Go to Student ID Management">
+        <div class="stat-label">Active Student ID Cards</div>
+        <div class="stat-value" id="active-cards-count" style="color: var(--primary-blue);">0</div>
+        <div class="text-sm" style="color: var(--primary-blue); margin-top: 0.5rem; font-weight: 600;">Manage cards &darr;</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Claims Redeemed</div>
+        <div class="stat-value" id="total-claims-count">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Student Savings</div>
+        <div class="stat-value" id="total-savings-sum" style="color: var(--primary-green);">₹0.00</div>
+      </div>
+    </div>
+
+    <!-- System Alerts -->
+    <div class="table-wrapper">
+      <div class="table-header">
+        <h3 style="font-size: 1.1rem; color: var(--primary-dark);">System & Compliance Alerts</h3>
+      </div>
+      <div class="table-container" style="padding: 1.25rem;" id="admin-alerts-body">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+
+    <!-- Perks Inventory Management Section -->
+    <div class="table-wrapper" id="benefits-section" style="margin-top: 2.5rem;">
+      <div class="table-header" style="flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h3 style="font-size: 1.15rem; color: var(--primary-dark);">Perks & Benefits Catalog Management</h3>
+          <p class="text-sm text-muted">Add, update, or deactivate partner discounts and student privileges.</p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+          <input type="text" class="search-input" placeholder="Search perks by title or provider..."
+            onkeyup="loadAdminBenefits(this.value)">
+          <button class="btn btn-green" onclick="openAddBenefitModal()">+ Add New Benefit</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Benefit Title</th>
+              <th>Partner / Provider</th>
+              <th>Category</th>
+              <th>Discount Value</th>
+              <th>Status</th>
+              <th style="text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-benefits-body">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Student Cards & Member Management Section -->
+    <div class="table-wrapper" id="members-section" style="margin-top: 2.5rem;">
+      <div class="table-header" style="flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h3 style="font-size: 1.15rem; color: var(--primary-dark);">Student ID Cards & Members</h3>
+          <p class="text-sm text-muted">Verify student card statuses, renew IDs, and manage accounts.</p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+          <input type="text" class="search-input" placeholder="Search by name, Student ID, or program..."
+            onkeyup="loadAdminMembers(this.value)">
+          <button class="btn btn-green" onclick="openAddMemberModal()">+ Add Student</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Student Name</th>
+              <th>Program / Department</th>
+              <th>Email</th>
+              <th>Card Status</th>
+              <th>Valid Thru</th>
+              <th style="text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-members-body">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Claims & Redemptions Log Section -->
+    <div class="table-wrapper" id="claims-section" style="margin-top: 2.5rem;">
+      <div class="table-header" style="flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h3 style="font-size: 1.15rem; color: var(--primary-dark);">Benefit Claims & Redemptions Audit Log</h3>
+          <p class="text-sm text-muted">Real-time log of student claims and voucher verifications.</p>
+        </div>
+        <input type="text" class="search-input" placeholder="Filter by voucher code or student ID..."
+          onkeyup="loadAdminClaims(this.value)">
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Voucher Code</th>
+              <th>Student Details</th>
+              <th>Benefit Claimed</th>
+              <th>Value / Discount</th>
+              <th>Claimed At</th>
+              <th>Status</th>
+              <th style="text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-claims-body">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ADD / EDIT BENEFIT MODAL -->
+  <div id="benefit-modal" class="modal">
+    <div class="modal-content">
+      <h2 id="benefit-modal-title" style="margin-bottom: 0.5rem; color: var(--primary-dark);">Add New Benefit</h2>
+      <p class="text-muted text-sm" style="margin-bottom: 1.5rem;">Configure the benefit details, partner, and discount.</p>
+
+      <form onsubmit="handleSaveBenefit(event)">
+        <div class="form-group">
+          <label>Benefit Title</label>
+          <input type="text" id="b-title" placeholder="e.g., Campus Dining 20% Meal Discount" required>
+        </div>
+        <div class="form-group">
+          <label>Partner / Provider Organization</label>
+          <input type="text" id="b-provider" placeholder="e.g., University Cafeteria" required>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="b-category">
+            <option value="Dining">🍔 Dining</option>
+            <option value="Transit">🚇 Transit</option>
+            <option value="Health & Wellness">🏋️ Health & Wellness</option>
+            <option value="Technology">💻 Technology</option>
+            <option value="Academics">📚 Academics</option>
+            <option value="Entertainment">🎭 Entertainment</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Discount / Privilege Value</label>
+          <input type="text" id="b-discount" placeholder="e.g., 20% Off Meals or Free Annual Pass" required>
+        </div>
+        <div class="form-group">
+          <label>Estimated Value / Savings (in ₹)</label>
+          <input type="number" id="b-savings" placeholder="e.g., 350.00" step="10" min="0" required>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="b-desc" placeholder="Details of how the discount applies and participating locations..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Terms & Conditions</label>
+          <input type="text" id="b-terms" value="Requires valid University Student ID">
+        </div>
+        <div class="form-group" id="b-status-group" style="display: none;">
+          <label>Status</label>
+          <select id="b-status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;">
+          <button type="button" class="btn btn-outline" onclick="closeBenefitModal()">Cancel</button>
+          <button type="submit" class="btn btn-green">Save Benefit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT MEMBER MODAL -->
+  <div id="member-modal" class="modal">
+    <div class="modal-content">
+      <h2 id="member-modal-title" style="margin-bottom: 0.5rem; color: var(--primary-dark);">Add Student Account</h2>
+      <p class="text-muted text-sm" style="margin-bottom: 1.5rem;">Register a student and issue an active ID card.</p>
+
+      <form onsubmit="handleSaveMember(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="m-name" placeholder="e.g., Rahul Sharma" maxlength="100" required>
+        </div>
+        <div class="form-group">
+          <label>Student ID (used to log in)</label>
+          <input type="text" id="m-id" placeholder="e.g., rahul01 or STU-1005" maxlength="30" autocapitalize="none" required>
+        </div>
+        <div class="form-group">
+          <label>Academic Program / Department</label>
+          <input type="text" id="m-dept" placeholder="e.g., Computer Science" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="m-email" placeholder="name@university.edu" maxlength="100" required>
+        </div>
+        <div class="form-group">
+          <label id="m-pass-label">Password (at least 6 characters)</label>
+          <input type="password" id="m-pass" placeholder="••••••••" minlength="6">
+        </div>
+        <div class="form-group" id="m-status-group" style="display: none;">
+          <label>Student ID Card Status</label>
+          <select id="m-status">
+            <option value="active">Active</option>
+            <option value="suspended">Suspended</option>
+            <option value="expired">Expired</option>
+          </select>
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;">
+          <button type="button" class="btn btn-outline" onclick="closeMemberModal()">Cancel</button>
+          <button type="submit" class="btn btn-green">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Admin Console • Student ID Benefits Management System • Restricted Staff Access</p>
+  </footer>
+
+</body>
+
+</html>

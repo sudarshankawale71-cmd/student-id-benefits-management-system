@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Benefits & ID Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+
+<body data-role="student" class="auth-pending">
+
+  <nav class="navbar">
+    <div class="nav-brand"><span>🪪</span> Student Benefits Portal</div>
+    <div class="nav-links">
+      <a href="student-dashboard.html" class="active">My ID & Perks</a>
+      <a href="benefits.html">Browse Perks</a>
+      <a href="index.html" onclick="logout(event)" style="color: var(--danger);">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div style="margin-bottom: 2rem;">
+      <h1 id="student-greeting" style="font-size: 1.8rem; color: var(--primary-dark); margin-bottom: 0.5rem;">Hello 👋</h1>
+      <p class="text-muted">Welcome to your student privileges dashboard. Manage your active perks and digital ID.</p>
+    </div>
+
+    <!-- Digital Student ID Card Section -->
+    <div class="student-id-card-wrapper">
+      <div class="student-id-card">
+        <div class="id-card-top">
+          <div class="id-card-brand">
+            <span>🏛️</span> METROPOLITAN UNIVERSITY
+          </div>
+          <div class="id-card-chip"></div>
+        </div>
+
+        <div class="id-card-body">
+          <div class="id-card-photo">🎓</div>
+          <div class="id-card-info">
+            <div class="id-card-name" id="id-card-fullname">Student Name</div>
+            <div class="id-card-number" id="id-card-number">ID: STU-0000</div>
+            <div class="id-card-meta">
+              <div>
+                <span>Program:</span>
+                <strong id="id-card-dept">Computer Science</strong>
+              </div>
+              <div>
+                <span>Valid Thru:</span>
+                <strong id="id-card-expiry">2027-10-18</strong>
+              </div>
+              <div>
+                <span>Card Status:</span>
+                <span id="id-card-status" class="badge badge-green">ACTIVE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="id-card-barcode">
+          <span style="letter-spacing: 0.15em;">||| | ||||| || |||||| | |||| |||</span>
+          <span id="id-card-barcode-text">*STUDENT*</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Statistics Grid -->
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <div class="stat-label">Active Perks Claimed</div>
+        <div class="stat-value" id="stat-active-claims" style="color: var(--primary-blue);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Realized Savings</div>
+        <div class="stat-value" id="stat-savings" style="color: var(--primary-green);">₹0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Available Perks in Catalog</div>
+        <div class="stat-value" id="stat-available-perks">0</div>
+        <div style="margin-top: 0.5rem;">
+          <a href="benefits.html" style="color: var(--primary-blue); font-weight: 600; font-size: 0.85rem;">Browse Perks &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Claimed Benefits Table -->
+    <div class="table-wrapper">
+      <div class="table-header">
+        <div>
+          <h3 style="font-size: 1.15rem; color: var(--primary-dark);">My Claimed Perks & Passes</h3>
+          <p class="text-sm text-muted">Show your digital voucher code or ID card at participating outlets to redeem.</p>
+        </div>
+        <a href="benefits.html" class="btn btn-blue" style="padding: 0.5rem 1rem; font-size: 0.875rem;">+ Explore New Perks</a>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Benefit & Provider</th>
+              <th>Category</th>
+              <th>Discount / Value</th>
+              <th>Voucher Code</th>
+              <th>Status</th>
+              <th style="text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="student-claims-body">
+            <tr>
+              <td colspan="6" style="text-align:center; padding: 2rem; color: var(--text-secondary);">Loading your passes...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Digital Voucher Modal -->
+  <div id="voucher-modal" class="modal">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+        <div>
+          <h2 id="vm-title" style="color: var(--primary-dark); font-size: 1.35rem; margin-bottom: 0.25rem;">Benefit Voucher</h2>
+          <p class="text-sm text-muted" id="vm-provider">Provider Name</p>
+        </div>
+        <span id="vm-status" class="badge badge-green">ACTIVE</span>
+      </div>
+
+      <div class="voucher-pass">
+        <div class="text-sm text-muted" style="margin-bottom: 0.25rem;">Present this voucher code at partner checkout:</div>
+        <div class="voucher-code-box" id="vm-code">BEN-0000-STU</div>
+        <div style="margin: 0.5rem 0;">
+          <button type="button" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" onclick="copyVoucherCode()">
+            📋 Copy Code
+          </button>
+        </div>
+        <div class="qr-placeholder">
+          <div>
+            <div style="font-size: 2rem; margin-bottom: 0.25rem;">📱</div>
+            <span>[Verified QR Pass]</span>
+          </div>
+        </div>
+        <div style="font-size: 1.1rem; font-weight: 700; color: var(--primary-green); margin-top: 0.5rem;" id="vm-discount">
+          20% Off
+        </div>
+      </div>
+
+      <div class="text-sm" style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.5;">
+        <strong>Terms of Use:</strong> <span id="vm-terms">Valid with student ID card.</span>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end;">
+        <button type="button" class="btn btn-blue" onclick="closeVoucherModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Student Portal • UniBenefits v2.0 • &copy; 2024 University Student Services</p>
+  </footer>
+
+</body>
+
+</html>

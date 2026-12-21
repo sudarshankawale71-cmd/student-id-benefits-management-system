@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student ID Benefits Management System</title>
+  <!-- Google Fonts: Inter for modern professional typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Landing Header -->
+  <header class="landing-header">
+    <div class="logo-area">
+      <span style="font-size: 1.5rem;">🪪</span> UniBenefits
+    </div>
+    <div style="display: flex; gap: 1rem;">
+      <a href="benefits.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Browse Perks</a>
+    </div>
+  </header>
+
+  <div class="role-wrapper">
+    <div style="text-align: center;">
+      <div
+        style="margin-bottom: 1.5rem; display: inline-block; padding: 0.5rem 1rem; background: #dbeafe; color: var(--primary-blue); border-radius: 99px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;">
+        Student ID Portal v2.0</div>
+      <h1 class="hero-title">Student ID Benefits Management System</h1>
+      <p class="hero-subtitle">
+        Your digital gateway to university privileges, city transit subsidies, dining discounts, and tech rewards. <br>
+        Activate, claim, and present your student benefits seamlessly anytime, anywhere.
+      </p>
+    </div>
+
+    <div class="role-cards">
+      <!-- Student Card -->
+      <div class="role-card role-student">
+        <div class="icon-circle" style="background: #eff6ff; color: var(--primary-blue);">🎓</div>
+        <h2 style="font-size: 1.35rem; margin-bottom: 0.25rem;">Student Portal</h2>
+        <p class="text-muted text-sm">Access for enrolled students & researchers</p>
+        <ul>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg> View verified digital Student ID card</li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg> Claim transit, meal & fitness perks</li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg> Generate digital voucher passes</li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg> Track estimated financial savings</li>
+        </ul>
+        <a href="student-login.html" class="btn btn-blue" style="width: 100%">Login as Student</a>
+        <p class="text-sm" style="margin-top: 1rem; text-align: center;">
+          New student? <a href="student-register.html" style="color: var(--primary-blue); font-weight: 600;">Register your Student ID</a>
+        </p>
+      </div>
+
+      <!-- Staff / Coordinator Card -->
+      <div class="role-card role-coordinator">
+        <div class="icon-circle" style="background: #f0fdf4; color: var(--primary-green);">🏢</div>
+        <h2 style="font-size: 1.35rem; margin-bottom: 0.25rem;">Coordinator Portal</h2>
+        <p class="text-muted text-sm">Administrative & campus affairs access</p>
+        <ul>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--primary-green)">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg> Manage perks & partner discounts</li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--primary-green)">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg> Issue, verify & renew student ID cards</li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--primary-green)">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg> Fast voucher redemption & scanning</li>
+          <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--primary-green)">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg> University savings analytics & reports</li>
+        </ul>
+        <a href="admin-login.html" class="btn btn-green" style="width: 100%">Login as Coordinator</a>
+      </div>
+    </div>
+
+    <div class="info-strip">
+      <div class="info-item"><span>🕒</span> <strong>Perks Office:</strong> Mon-Fri, 9 AM - 5 PM</div>
+      <div class="info-item"><span>📞</span> <strong>Student Support:</strong> +1 (555) 345-6789</div>
+      <div class="info-item"><span>📧</span> benefits@university.edu</div>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="footer-links" style="margin-bottom: 0.5rem;">
+      <a href="benefits.html">Browse Perks</a> • <a href="student-login.html">Student Portal</a> • <a href="admin-login.html">Staff Console</a> • <a href="student-register.html">Register</a>
+    </div>
+    <p>&copy; 2024 University Student ID Benefits Management System. All rights reserved.</p>
+  </footer>
+
+</body>
+
+</html>

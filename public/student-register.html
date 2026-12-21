@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration - Activate Benefits</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+
+<body data-guest="true">
+
+  <header class="landing-header">
+    <div class="logo-area">
+      <span style="font-size: 1.5rem;">🪪</span> UniBenefits
+    </div>
+  </header>
+
+  <div class="login-wrapper">
+    <div class="card login-card" style="max-width: 480px;">
+      <div style="margin-bottom: 2rem;">
+        <a href="student-login.html" class="text-muted text-sm" style="margin-bottom: 1rem; display: block;">&larr; Back to Student Login</a>
+        <h2 style="font-size: 1.75rem; font-weight: 700; color: var(--primary-dark);">Student Registration</h2>
+        <p class="text-muted text-sm">Register your Student ID to activate campus perks, transit passes, and discounts.</p>
+      </div>
+
+      <form onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" placeholder="e.g., Ananya Verma" maxlength="100" required autofocus>
+        </div>
+        <div class="form-group">
+          <label>Student ID (e.g. STU-1002 or roll number)</label>
+          <input type="text" id="reg-id" placeholder="e.g., ananya24" maxlength="30" autocapitalize="none" required>
+        </div>
+        <div class="form-group">
+          <label>Department / Academic Program</label>
+          <select id="reg-dept">
+            <option value="Computer Science">Computer Science & IT</option>
+            <option value="Mechanical Engineering">Mechanical Engineering</option>
+            <option value="Electrical Engineering">Electrical & Electronics</option>
+            <option value="Biotechnology">Biotechnology & Life Sciences</option>
+            <option value="Business Administration">Business Administration (MBA/BBA)</option>
+            <option value="Medicine & Health">Medicine & Health Sciences</option>
+            <option value="Arts & Humanities">Arts, Media & Design</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>University / Registered Email</label>
+          <input type="email" id="reg-email" placeholder="student@university.edu" maxlength="100" required>
+        </div>
+        <div class="form-group">
+          <label>Password (at least 6 characters)</label>
+          <input type="password" id="reg-pass" placeholder="••••••••" minlength="6" required>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" id="reg-pass2" placeholder="••••••••" minlength="6" required>
+        </div>
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-blue" style="width: 100%; margin-top: 0.5rem;">Activate Account & ID Card</button>
+      </form>
+      <p class="text-muted text-sm" style="margin-top: 1.5rem; text-align: center;">
+        Already registered? <a href="student-login.html" style="color: var(--primary-blue); font-weight: 600;">Sign in here</a>
+      </p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2024 University Student ID Benefits System. Secure Registration.</p>
+  </footer>
+
+</body>
+
+</html>
